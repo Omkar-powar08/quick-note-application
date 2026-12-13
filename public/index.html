@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple place to capture and manage your notes.">
+  <title>Quick Note — Your thoughts, organized</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Quick Note home"><span class="brand-icon">✎</span> Quick Note</a>
+    <span class="tagline">A little space for big ideas</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL NOTEBOOK</p>
+        <h1>Capture your thoughts<span>.</span></h1>
+        <p class="subtitle">Keep ideas, reminders, and important details in one simple place.</p>
+      </div>
+      <div class="note-count"><strong id="note-count">0</strong><span>notes saved</span></div>
+    </section>
+
+    <section class="editor card" aria-labelledby="editor-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">NOTE EDITOR</p><h2 id="editor-heading">Create a note</h2></div>
+        <span class="edit-badge" id="edit-badge" hidden>Editing</span>
+      </div>
+      <form id="note-form">
+        <label for="title">Title</label>
+        <input id="title" name="title" maxlength="100" placeholder="Give your note a title..." required>
+        <div class="label-row"><label for="content">Your note</label><span id="char-count">0 / 5000</span></div>
+        <textarea id="content" name="content" maxlength="5000" rows="5" placeholder="Start writing here..." required></textarea>
+        <p class="form-message" id="form-message" role="status"></p>
+        <div class="form-actions">
+          <button class="button button-primary" id="save-button" type="submit">＋ Save note</button>
+          <button class="button button-quiet" id="cancel-button" type="button" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="notes-section">
+      <div class="notes-heading">
+        <div><p class="eyebrow">YOUR COLLECTION</p><h2>All notes</h2></div>
+        <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search notes..." aria-label="Search notes"></div>
+      </div>
+      <div id="notes-list" class="notes-grid" aria-live="polite">
+        <div class="loading">Loading your notes...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Made for your thoughts. <span>Quick Note</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
